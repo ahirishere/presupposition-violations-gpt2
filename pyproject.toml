@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "presup-circuit"
+version = "1.0.0"
+description = "Reproduction code for 'Sensitivity to Presupposition Violations in GPT-2: A Mechanistic Analysis'"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch>=2.2",
+    "transformer-lens>=2.16",
+    "transformers",
+    "numpy",
+    "scipy",
+    "statsmodels",
+    "matplotlib",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
